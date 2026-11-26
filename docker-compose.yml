@@ -1,0 +1,45 @@
+version: "3.8"
+
+services:
+  db:
+    image:
+    environment:
+      POSTGRES_USER:
+      POSTGRES_PASSWORD:
+      POSTGRES_DB:
+    volumes:
+      -
+    networks:
+      -
+
+  backend:
+    build:
+    environment:
+      DB_HOST:
+      DB_PORT:
+      DB_USER:
+      DB_PASSWORD:
+      DB_NAME:
+    depends_on:
+      -
+    ports:
+      -
+    networks:
+      -
+      -
+
+  frontend:
+    build:
+    depends_on:
+      -
+    ports:
+      -
+    networks:
+      -
+
+volumes:
+  db_data:
+
+networks:
+  frontend_net:
+  backend_net:
